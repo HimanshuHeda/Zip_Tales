@@ -81,8 +81,8 @@ export const NewsProvider: React.FC<{ children: React.ReactNode }> = ({ children
       setArticles(transformedArticles);
     } catch (error) {
       console.error('Error fetching news:', error);
-      // Fallback to mock data if database is not set up
-      setArticles(getMockArticles());
+      // Show an empty list rather than made-up articles, votes or scores
+      setArticles([]);
     } finally {
       setLoading(false);
     }
@@ -355,42 +355,6 @@ export const NewsProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const getArticleById = (id: string): NewsArticle | undefined => {
     return articles.find(article => article.id === id);
   };
-
-  // Mock data fallback
-  const getMockArticles = (): NewsArticle[] => [
-    {
-      id: '1',
-      title: 'AI Technology Breakthrough in Medical Diagnosis',
-      summary: 'Researchers develop new AI system that can detect diseases with 95% accuracy, potentially revolutionizing healthcare diagnostics.',
-      content: 'A groundbreaking AI system developed by researchers at leading universities has achieved remarkable accuracy in medical diagnosis. The system, which uses advanced machine learning algorithms, can analyze medical images and patient data to detect various diseases with unprecedented precision.\n\nThe research team, led by Dr. Sarah Johnson from Stanford University, spent three years developing this revolutionary technology. The AI system was trained on millions of medical records and imaging data from hospitals worldwide.\n\n"This breakthrough could transform how we approach medical diagnosis," said Dr. Johnson. "The system can identify patterns that human doctors might miss, potentially saving countless lives through early detection."\n\nThe technology has been tested in clinical trials across multiple hospitals, showing consistent results that exceed current diagnostic methods. The system is particularly effective in detecting cancer, cardiovascular diseases, and neurological conditions.\n\nHowever, medical experts emphasize that this AI system is designed to assist doctors, not replace them. The technology will serve as a powerful tool to enhance medical decision-making and improve patient outcomes.\n\nThe research has been published in the prestigious Journal of Medical AI and has received funding from major healthcare organizations for further development and implementation.',
-      author: 'Dr. Sarah Johnson',
-      source: 'TechMed Today',
-      publishedAt: '2025-01-15T10:30:00Z',
-      imageUrl: 'https://images.pexels.com/photos/3825581/pexels-photo-3825581.jpeg',
-      category: 'Technology',
-      credibilityScore: 85,
-      votes: { upvotes: 142, downvotes: 8 },
-      tags: ['AI', 'Healthcare', 'Technology'],
-      location: 'Stanford, CA',
-      verified: true
-    },
-    {
-      id: '2',
-      title: 'Climate Change Summit Reaches Historic Agreement',
-      summary: 'World leaders agree on ambitious carbon reduction targets, marking a significant step in global climate action.',
-      content: 'In a historic moment for environmental policy, world leaders have reached a comprehensive agreement at the Global Climate Summit in Geneva. The agreement includes ambitious carbon reduction targets and substantial funding for renewable energy initiatives.\n\nThe summit, attended by representatives from 195 countries, concluded after intense negotiations that lasted three days. The final agreement commits participating nations to reduce carbon emissions by 50% by 2030 and achieve net-zero emissions by 2050.\n\n"This is a turning point in our fight against climate change," said UN Secretary-General António Guterres. "The commitments made today represent the most ambitious climate action plan in history."\n\nKey provisions of the agreement include:\n- $500 billion in funding for renewable energy projects\n- Mandatory carbon pricing mechanisms\n- Protection of 30% of global land and ocean areas\n- Technology transfer to developing nations\n- Annual progress reviews and accountability measures\n\nEnvironmental groups have praised the agreement while noting that implementation will be crucial. "The real test begins now," said Greenpeace International Director Jennifer Morgan. "We need to see these commitments translated into concrete action."\n\nThe agreement will be formally signed by all participating nations within the next six months, with implementation beginning immediately.',
-      author: 'Michael Chen',
-      source: 'Global News Network',
-      publishedAt: '2025-01-15T08:15:00Z',
-      imageUrl: 'https://images.pexels.com/photos/1108572/pexels-photo-1108572.jpeg',
-      category: 'Politics',
-      credibilityScore: 78,
-      votes: { upvotes: 89, downvotes: 12 },
-      tags: ['Climate', 'Politics', 'Environment'],
-      location: 'Geneva, Switzerland',
-      verified: true
-    }
-  ];
 
   const value = {
     articles,

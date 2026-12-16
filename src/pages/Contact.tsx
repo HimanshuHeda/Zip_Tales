@@ -94,7 +94,7 @@ const Contact: React.FC = () => {
                   <MessageCircle className="h-5 w-5 text-blue-500" />
                   <div>
                     <div className="font-medium text-gray-900">Live Chat</div>
-                    <div className="text-sm text-gray-600">Available 24/7</div>
+                    <div className="text-sm text-gray-600">Chat with ZipBot, our AI assistant</div>
                   </div>
                 </div>
                 <div className="flex items-center space-x-3">
@@ -136,13 +136,10 @@ const Contact: React.FC = () => {
 
             <div className="bg-gradient-to-r from-pink-50 to-blue-50 rounded-xl p-6">
               <h3 className="text-lg font-semibold text-gray-900 mb-2">Response Time</h3>
-              <p className="text-sm text-gray-600 mb-4">
+              <p className="text-sm text-gray-600">
                 We typically respond to all inquiries within 24 hours. For urgent matters, 
                 please use our live chat feature.
               </p>
-              <div className="text-xs text-gray-500">
-                Business hours: 24/7 (Global team)
-              </div>
             </div>
           </div>
 

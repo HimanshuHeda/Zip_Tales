@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { TrendingUp, Shield, Users, Zap, Quote } from 'lucide-react';
+import { TrendingUp, Shield, Users, Quote } from 'lucide-react';
 import { useNews } from '../contexts/NewsContext';
 import NewsCard from '../components/NewsCard';
 
@@ -27,13 +27,6 @@ const Home: React.FC = () => {
     }, 4000);
     return () => clearInterval(interval);
   }, []);
-
-  const stats = [
-    { icon: Shield, label: 'Articles Verified', value: '10,247', color: 'text-green-600' },
-    { icon: Users, label: 'Active Verifiers', value: '2,834', color: 'text-blue-600' },
-    { icon: TrendingUp, label: 'Accuracy Rate', value: '94.2%', color: 'text-pink-600' },
-    { icon: Zap, label: 'Real-time Updates', value: '24/7', color: 'text-purple-600' }
-  ];
 
   return (
     <div className="min-h-screen">
@@ -77,23 +70,6 @@ const Home: React.FC = () => {
         </div>
       </section>
 
-      {/* Stats Section */}
-      <section className="py-16 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
-            {stats.map((stat, index) => (
-              <div key={index} className="text-center">
-                <div className={`inline-flex items-center justify-center w-12 h-12 rounded-full bg-gray-100 mb-4 ${stat.color}`}>
-                  <stat.icon className="h-6 w-6" />
-                </div>
-                <div className="text-3xl font-bold text-gray-900 mb-2">{stat.value}</div>
-                <div className="text-sm text-gray-600">{stat.label}</div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
       {/* Featured News Section */}
       <section className="py-16 bg-gradient-to-br from-gray-50 to-blue-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -121,6 +97,10 @@ const Home: React.FC = () => {
                 </div>
               ))}
             </div>
+          ) : articles.length === 0 ? (
+            <p className="text-center text-gray-600">
+              No articles to show right now. Please check back later.
+            </p>
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
               {articles.slice(0, 6).map((article) => (

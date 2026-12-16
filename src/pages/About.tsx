@@ -217,35 +217,6 @@ const About: React.FC = () => {
           </div>
         </div>
 
-        {/* Stats */}
-        <div className="bg-white rounded-xl shadow-lg border border-gray-100 p-8 mb-16">
-          <div className="text-center mb-8">
-            <h2 className="text-3xl font-bold text-gray-900 mb-4">Our Impact</h2>
-            <p className="text-lg text-gray-600">
-              Making a difference in the fight against misinformation
-            </p>
-          </div>
-
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
-            <div className="text-center">
-              <div className="text-3xl font-bold text-green-600 mb-2">10,247</div>
-              <div className="text-sm text-gray-600">Articles Verified</div>
-            </div>
-            <div className="text-center">
-              <div className="text-3xl font-bold text-blue-600 mb-2">2,834</div>
-              <div className="text-sm text-gray-600">Active Verifiers</div>
-            </div>
-            <div className="text-center">
-              <div className="text-3xl font-bold text-pink-600 mb-2">94.2%</div>
-              <div className="text-sm text-gray-600">Accuracy Rate</div>
-            </div>
-            <div className="text-center">
-              <div className="text-3xl font-bold text-purple-600 mb-2">24/7</div>
-              <div className="text-sm text-gray-600">Real-time Updates</div>
-            </div>
-          </div>
-        </div>
-
         {/* Call to Action */}
         <div className="text-center bg-gradient-to-r from-pink-500 via-purple-500 to-blue-500 rounded-xl p-8 text-white">
           <h2 className="text-3xl font-bold mb-4">Join Our Mission</h2>
